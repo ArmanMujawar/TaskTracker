@@ -1,0 +1,47 @@
+﻿@model WebApplication1.Models.Todo
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body p-4">
+
+                    <h3 class="text-center mb-4 fw-bold text-primary">
+                        📝 Add / Edit Task
+                    </h3>
+
+                    <form asp-action="AddEditTodoSubmit" asp-controller="Todo" method="post">
+                        <input type="hidden" asp-for="Id" />
+
+                        <!-- Title -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Title</label>
+                            <input asp-for="Title" class="form-control rounded-3" placeholder="Enter task title..." />
+                            <span asp-validation-for="Title" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Description</label>
+                            <textarea asp-for="Description" class="form-control rounded-3" rows="4" placeholder="Enter task description..."></textarea>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Todos" class="btn btn-outline-secondary px-4">
+                                ← Back
+                            </a>
+
+                            <button type="submit" class="btn btn-primary px-4 shadow-sm">
+                                 Save
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
